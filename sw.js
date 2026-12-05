@@ -1,5 +1,5 @@
 // Guarda la app en el celular para que abra sin internet.
-const CACHE = "panel-santino-v13";
+const CACHE = "panel-santino-v15";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {

@@ -237,6 +237,12 @@ h2{font:700 18px/1.2 var(--round);margin:0}
 .mini-cua{display:block;width:100%;text-align:left;font-size:13px;color:var(--ink-2);padding:6px 0 0}
 .ghost{width:100%;padding:12px;border-radius:14px;border:1.5px dashed var(--rule);color:var(--ink-2);font-weight:600;font-size:14px;transition:transform 140ms var(--ease-out)}
 .ghost:active{transform:scale(.98)}
+.mas-opc>summary{list-style:none;cursor:pointer;width:100%;padding:12px;border-radius:14px;border:1.5px dashed var(--rule);color:var(--ink-2);font-weight:600;font-size:14px;text-align:center;user-select:none;-webkit-user-select:none}
+.mas-opc>summary::-webkit-details-marker{display:none}
+.mas-opc>summary::after{content:" ▾"}
+.mas-opc[open]>summary::after{content:" ▴"}
+.mas-body{margin-top:22px}
+#cobrosSob:empty{display:none}
 .kill{align-self:flex-start;color:var(--coral);font-size:14px;font-weight:600;padding:4px 0}
 .gear{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--sheet);color:var(--ink-2);transition:transform 140ms var(--ease-out)}
 .gear:active{transform:scale(.94)}
@@ -315,7 +321,7 @@ h2{font:700 18px/1.2 var(--round);margin:0}
 .th i{width:40px;height:40px;border-radius:12px;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 /* Barra de abajo */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:0 14px calc(var(--sb) + 10px);pointer-events:none}
-.tabbar nav{pointer-events:auto;max-width:452px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;align-items:center;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;box-shadow:0 8px 30px var(--shadow);height:64px;padding:0 6px}
+.tabbar nav{pointer-events:auto;max-width:360px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 76px 1fr;align-items:center;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:24px;box-shadow:0 8px 30px var(--shadow);height:64px;padding:0 6px}
 .tab{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--ink-3);height:100%;justify-content:center}
 .tab svg{width:22px;height:22px}
 .tab[aria-current=page]{color:var(--ink)}
@@ -468,26 +474,32 @@ h2{font:700 18px/1.2 var(--round);margin:0}
       <div class="block-h" style="margin:0"><h2>💪 Deudas</h2><button class="link" id="dAdd">+ Agregar</button></div>
       <div class="sobres" id="dList"></div>
     </section>
-    <div id="cuaCard"></div>
     <div id="cobrosSob" class="cobros"></div>
-    <button class="ghost" id="revBuscar">🔄 Buscar recibos ahora</button>
-    <section class="block" id="revBlock" hidden style="display:flex;flex-direction:column;gap:10px">
-      <div class="block-h" style="margin:0"><h2 id="revTitle">Revisar</h2></div>
-      <p class="help">Los encontré en tu Gmail. Si ya la tienes anotada, toca Anotar cobro. Si es nueva, escribe cuánto te cobran en pesos y acéptala. Si fue una compra suelta, toca Es una compra.</p>
-      <div class="cobros" id="revList"></div>
-    </section>
     <div class="sobres" id="sobList"></div>
     <button class="ghost" id="trasOpen">↔ Pasar dinero entre sobres</button>
-    <section class="block" id="trasBlock" hidden>
-      <div class="block-h"><h2>Traspasos recientes</h2></div>
-      <div id="trasList"></div>
-    </section>
-    <p class="help">Lo que llega a cada sobre se queda ahí hasta que lo gastes. Cada venta o ingreso se reparte solo; cambia el reparto en Ajustes.</p>
-    <section class="block" id="proxBlock">
-      <div class="block-h"><h2>Próximos cobros</h2></div>
-      <div class="prox" id="proxList"></div>
-      <div id="proxTot"></div>
-    </section>
+    <details class="mas-opc" id="masOpc">
+      <summary>Más opciones</summary>
+      <div class="view mas-body" id="masBody">
+        <button class="ghost" id="bizOpen">🧴 Negocios</button>
+        <div id="cuaCard"></div>
+        <button class="ghost" id="revBuscar">🔄 Buscar recibos ahora</button>
+        <section class="block" id="revBlock" hidden style="display:flex;flex-direction:column;gap:10px">
+          <div class="block-h" style="margin:0"><h2 id="revTitle">Revisar</h2></div>
+          <p class="help">Los encontré en tu Gmail. Si ya la tienes anotada, toca Anotar cobro. Si es nueva, escribe cuánto te cobran en pesos y acéptala. Si fue una compra suelta, toca Es una compra.</p>
+          <div class="cobros" id="revList"></div>
+        </section>
+        <section class="block" id="trasBlock" hidden>
+          <div class="block-h"><h2>Traspasos recientes</h2></div>
+          <div id="trasList"></div>
+        </section>
+        <p class="help">Lo que llega a cada sobre se queda ahí hasta que lo gastes. Cada venta o ingreso se reparte solo; cambia el reparto en Ajustes.</p>
+        <section class="block" id="proxBlock">
+          <div class="block-h"><h2>Próximos cobros</h2></div>
+          <div class="prox" id="proxList"></div>
+          <div id="proxTot"></div>
+        </section>
+      </div>
+    </details>
   </main>
 
   <!-- NEGOCIOS -->
@@ -559,7 +571,6 @@ h2{font:700 18px/1.2 var(--round);margin:0}
     <button class="tab" data-v="movs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Movimientos</button>
     <button class="add" id="addBtn" aria-label="Anotar dinero"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
     <button class="tab" data-v="sobres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 8l9 6 9-6"/></svg>Sobres</button>
-    <button class="tab" data-v="biz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16l-1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>Negocios</button>
   </nav>
 </div>
 
@@ -763,22 +774,26 @@ function blank(){return{movs:[],settings:{quin:1000,metas:{},quinDias:[15,"fin"]
 /* Sobres por defecto, en el orden en que se llenan al repartir */
 function defaultSobres(){return[
   {id:"diezmo",nombre:"Diezmo",monto:10,cats:[],tipo:"porcentaje"},
-  SOB_DEFS.mama(),SOB_DEFS.comida(),SOB_DEFS.personales(),SOB_DEFS.ahorro(),SOB_DEFS.deudas(),SOB_DEFS.negocio()];}
+  SOB_DEFS.mama(),SOB_DEFS.comida(),SOB_DEFS.ahorro(),SOB_DEFS.deudas(),SOB_DEFS.negocio()];}
 /* Sobres que usan las reglas del reparto automático */
 const SOB_DEFS={
-  comida:()=>({id:"comida",nombre:"Comida / dieta",monto:0,cats:["comida"],tipo:"fijo"}),
+  comida:()=>({id:"comida",nombre:"Para gastar",monto:0,cats:["comida","escuela","personales","camion","otro-gasto"],tipo:"fijo"}),
   mama:()=>({id:"mama",nombre:"Ayuda a mamá",monto:0,cats:["casa"],tipo:"fijo"}),
+  /* Solo para estados viejos (antes de schemaV 4): migrarV4 lo junta con Para gastar */
   personales:()=>({id:"personales",nombre:"Gastos personales",monto:0,cats:["escuela","personales","camion","otro-gasto"],tipo:"fijo"}),
   ahorro:()=>({id:"ahorro",nombre:"Ahorro",monto:0,cats:[],tipo:"fijo"}),
   deudas:()=>({id:"deudas",nombre:"Deudas",monto:0,cats:[],tipo:"fijo"}),
   negocio:()=>({id:"negocio",nombre:"Inversión en negocio",monto:0,cats:["compra-perfumes","insumos-perfumes","apps-gasto","insumos-helados"],tipo:"fijo"})};
 /* Dónde se pone cada sobre nuevo: después del primero de esta lista que exista (si no, al final) */
 const SOB_AFTER=[["mama",["diezmo"]],["comida",["mama","diezmo"]],["personales",["comida","mama","diezmo"]],["ahorro",["personales","comida","mama","diezmo"]],["deudas",["ahorro","personales"]],["negocio",["deudas","ahorro","personales"]]];
-const SOB_ORDEN=["diezmo","mama","comida","personales","ahorro","deudas","negocio"];
+const SOB_ORDEN=["diezmo","mama","comida","ahorro","deudas","negocio"];
+/* Cómo eran antes de schemaV 4 (los usa migrarV3 para estados viejos) */
+const SOB_ORDEN_V3=["diezmo","mama","comida","personales","ahorro","deudas","negocio"];
+const SOB_CATS_V3={diezmo:[],mama:["casa"],comida:["comida"],personales:["escuela","personales","camion","otro-gasto"],ahorro:[],deudas:[],negocio:["compra-perfumes","insumos-perfumes","apps-gasto","insumos-helados"]};
 /* Categorías de gasto de cada sobre (una categoría vive en un solo sobre). Gym y suscripciones ya no pertenecen a ninguno: se pagan desde Gastos pendientes. */
-const SOB_CATS={diezmo:[],mama:["casa"],comida:["comida"],personales:["escuela","personales","camion","otro-gasto"],ahorro:[],deudas:[],negocio:["compra-perfumes","insumos-perfumes","apps-gasto","insumos-helados"]};
+const SOB_CATS={diezmo:[],mama:["casa"],comida:["comida","escuela","personales","camion","otro-gasto"],ahorro:[],deudas:[],negocio:["compra-perfumes","insumos-perfumes","apps-gasto","insumos-helados"]};
 const SOB_VIEJOS=["camion","gastosDia","red","membresias"];
-const REGLAS_DEF={desde:"2026-11-24",autoDesde:"2026-12-01",deudas:10,ingreso:{mama:30,comida:24,personales:16,ahorro:30},diario:{comida:60,personales:40}};
+const REGLAS_DEF={desde:"2026-11-24",autoDesde:"2026-12-01",deudas:10,ingreso:{mama:30,comida:40,ahorro:30},diario:{comida:100}};
 /* Suscripciones: cada cuánto cobran */
 const FRECS=["semanal","mensual","anual","meses"];
 const isDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||"");
@@ -794,6 +809,7 @@ function legacyProx(m,movs,omit){const t=today(),d0=new Date(t+"T12:00");
 /* Acepta respaldos viejos: si no hay sobres los crea y pasa el "Límite de la semana" (settings.limit) a su sobre. */
 function normalize(d){
   d=d||{};const st={...blank().settings,...(d.settings||{})};
+  const sv=Math.round(+d.schemaV)||(!Object.keys(d).length?4:1);   /* Estado sin schemaV = 1 (viejo). Uno totalmente nuevo nace en 4. */
   if(!st.metas||typeof st.metas!=="object")st.metas={};
   if(!Array.isArray(st.sobres)){
     st.sobres=defaultSobres();
@@ -806,19 +822,21 @@ function normalize(d){
   }
   st.sobres=st.sobres.filter(x=>x&&x.id).map(x=>({...x,nombre:String(x.nombre||"Sobre"),monto:Math.max(0,+x.monto||0),cats:Array.isArray(x.cats)?x.cats:[],tipo:x.tipo==="porcentaje"?"porcentaje":"fijo"}));
   /* Sobres de las reglas: se agregan solo si faltan (una categoría vive en un solo sobre). Los viejos (camión, gastos del día, red, membresías) ya no se agregan: los quita migrarV3. */
-  SOB_AFTER.forEach(([id,after])=>{if(st.sobres.some(x=>x.id===id))return;const N=SOB_DEFS[id]();
+  SOB_AFTER.forEach(([id,after])=>{if(st.sobres.some(x=>x.id===id))return;if(id==="personales"&&sv>=4)return;const N=SOB_DEFS[id]();
     st.sobres.forEach(x=>{x.cats=x.cats.filter(c=>!N.cats.includes(c));});
     let i=-1;for(const a of after){i=st.sobres.findIndex(x=>x.id===a);if(i>-1)break;}
     if(i>-1)st.sobres.splice(i+1,0,N);else st.sobres.push(N);});
   {const R0=st.reglas&&typeof st.reglas==="object"&&!Array.isArray(st.reglas)?st.reglas:{},
     num=v=>typeof v==="number"&&isFinite(v)&&v>=0&&v<=100,grp=k=>{const o=R0[k]&&typeof R0[k]==="object"&&!Array.isArray(R0[k])?R0[k]:{},res={};
-      Object.keys(REGLAS_DEF[k]).forEach(i=>{res[i]=num(o[i])?o[i]:REGLAS_DEF[k][i];});return res;};
+      Object.keys(REGLAS_DEF[k]).forEach(i=>{res[i]=num(o[i])?o[i]:REGLAS_DEF[k][i];});
+      if(sv<4&&num(o.personales))res.personales=o.personales;   /* solo hasta que migrarV4 lo junta con comida */
+      return res;};
     /* propina, sueldo, camion, abuelo, primicia y primProp ya no existen: al armar el objeto nuevo se descartan */
     st.reglas={desde:isDay(R0.desde)?R0.desde:REGLAS_DEF.desde,autoDesde:isDay(R0.autoDesde)?R0.autoDesde:REGLAS_DEF.autoDesde,deudas:num(R0.deudas)?R0.deudas:REGLAS_DEF.deudas,ingreso:grp("ingreso"),diario:grp("diario")};}
   if(!st.memDesde)st.memDesde=ymd(new Date());
   if(!Array.isArray(st.memOmit))st.memOmit=[];
   if(!st.sugDec||typeof st.sugDec!=="object")st.sugDec={};
-  st.traspasos=(Array.isArray(st.traspasos)?st.traspasos:[]).filter(x=>x&&x.id&&x.de&&x.a&&x.de!==x.a&&x.de!=="diezmo"&&(x.auto?r2(+x.monto):Math.round(+x.monto))>0&&isDay(x.d)).map(x=>{const o={id:x.id,de:String(x.de),a:String(x.a),monto:x.auto?r2(+x.monto):Math.round(+x.monto),d:x.d,sem:isDay(x.sem)?x.sem:weekStart(x.d),at:+x.at||0};if(x.auto)o.auto=String(x.auto);return o;});
+  st.traspasos=(Array.isArray(st.traspasos)?st.traspasos:[]).filter(x=>x&&x.id&&x.de&&x.a&&x.de!==x.a&&x.de!=="diezmo"&&(r2(+x.monto))>0&&isDay(x.d)).map(x=>{const o={id:x.id,de:String(x.de),a:String(x.a),monto:r2(+x.monto),d:x.d,sem:isDay(x.sem)?x.sem:weekStart(x.d),at:+x.at||0};if(x.auto)o.auto=String(x.auto);return o;});
   const movs0=Array.isArray(d.movs)?d.movs:[];
   st.membresias=(Array.isArray(st.membresias)?st.membresias:[]).filter(m=>m&&m.id).map(m=>{
     const o={...m,nombre:String(m.nombre||"Suscripción"),monto:Math.max(0,+m.monto||0),dia:Math.min(31,Math.max(1,Math.round(+m.dia||1))),cat:m.cat||"suscripciones",activa:m.activa!==false,desde:m.desde||st.memDesde,
@@ -837,9 +855,7 @@ function normalize(d){
   if(!Array.isArray(st.quinDias)||!st.quinDias.length)st.quinDias=[15,"fin"];
   st.pendientes=(Array.isArray(st.pendientes)?st.pendientes:[]).filter(p=>p&&p.id&&isDay(p.fecha)).map(p=>({...p,n:String(p.n||"Pendiente"),monto:Math.max(0,r2(+p.monto||0)),creado:isDay(p.creado)?p.creado:ymd(new Date()),repite:p.repite==="mes"?"mes":null,pagado:!!p.pagado}));
   st.deudas=(Array.isArray(st.deudas)?st.deudas:[]).filter(x=>x&&x.id).map(x=>({...x,n:String(x.n||"Deuda"),total:Math.max(0,r2(+x.total||0)),creado:isDay(x.creado)?x.creado:ymd(new Date()),pagadoInicial:Math.max(0,r2(+x.pagadoInicial||0)),nota:String(x.nota||""),liquidada:!!x.liquidada}));
-  /* Estado sin schemaV = 1 (viejo). Uno totalmente nuevo nace en 3 y no se migra. */
-  const nuevo=!Object.keys(d).length;
-  return{...blank(),...d,movs:Array.isArray(d.movs)?d.movs:[],settings:st,schemaV:Math.round(+d.schemaV)||(nuevo?3:1)};
+  return{...blank(),...d,movs:Array.isArray(d.movs)?d.movs:[],settings:st,schemaV:sv};
 }
 /* Migración única a schemaV 2 (se corre sobre un estado ya normalizado; nunca borra movimientos).
    - Colchón: su saldo (lógica vieja) pasa a Ahorro con un traspaso. Si el saldo fuera negativo, el traspaso va al revés (Ahorro → colchón) por el mismo monto, para que Ahorro absorba el faltante.
@@ -909,10 +925,10 @@ function migrarV3(st){
   traspaso("red","ahorro",sRed);
   /* d. Sobres y categorías */
   s.sobres=s.sobres.filter(x=>!SOB_VIEJOS.includes(x.id));
-  SOB_ORDEN.forEach(id=>{if(!s.sobres.some(x=>x.id===id))s.sobres.push(id==="diezmo"?{id:"diezmo",nombre:"Diezmo",monto:10,cats:[],tipo:"porcentaje"}:SOB_DEFS[id]());});
-  const nuevas=[].concat(...Object.values(SOB_CATS)).concat(["gym","suscripciones","pendiente","deuda"]);
-  s.sobres.forEach(x=>{x.cats=SOB_CATS[x.id]?SOB_CATS[x.id].slice():x.cats.filter(c=>!nuevas.includes(c));});
-  s.sobres.sort((a,b)=>{const i=SOB_ORDEN.indexOf(a.id),j=SOB_ORDEN.indexOf(b.id);return(i<0?99:i)-(j<0?99:j);});
+  SOB_ORDEN_V3.forEach(id=>{if(!s.sobres.some(x=>x.id===id))s.sobres.push(id==="diezmo"?{id:"diezmo",nombre:"Diezmo",monto:10,cats:[],tipo:"porcentaje"}:SOB_DEFS[id]());});
+  const nuevas=[].concat(...Object.values(SOB_CATS_V3)).concat(["gym","suscripciones","pendiente","deuda"]);
+  s.sobres.forEach(x=>{x.cats=SOB_CATS_V3[x.id]?SOB_CATS_V3[x.id].slice():x.cats.filter(c=>!nuevas.includes(c));});
+  s.sobres.sort((a,b)=>{const i=SOB_ORDEN_V3.indexOf(a.id),j=SOB_ORDEN_V3.indexOf(b.id);return(i<0?99:i)-(j<0?99:j);});
   /* Los gastos que cambiaron de sobre se quedan marcados con el de antes (así Personales no resta dos veces lo de camión) */
   st.movs.forEach(m=>{if(m.t!=="gasto"||m.s||!(m.c in antesPor))return;const ahora=s.sobres.find(y=>y.cats.includes(m.c)),a=antesPor[m.c];
     if((ahora?ahora.id:null)!==a)m.s=a||"sin-sobre";});
@@ -926,13 +942,47 @@ function migrarV3(st){
   if(typeof s.metaMes!=="number")s.metaMes=(s.trabajo&&s.trabajo.metaMes)||20000;
   /* g. */
   st.schemaV=3;return st;}
+/* Migración única a schemaV 4 (sobre ya normalizado y migrado a v3; nunca borra movimientos).
+   - Comida / dieta y Gastos personales se juntan en un solo sobre: "comida" (id que se queda), ahora llamado "Para gastar".
+   - Los gastos y lo que diste que salían de Personales quedan marcados con m.s="personales" (así no se cuentan dos veces en Para gastar).
+   - El saldo que tenía Personales pasa a Para gastar con un traspaso (si era negativo, al revés).
+   - Reglas del reparto: lo que recibía Personales se suma a Para gastar. */
+function migrarV4(st){
+  if((st.schemaV||1)>=4)return st;
+  const s=st.settings,D=s.reglas.desde,tk=Date.now(),t=today(),sem=weekStart();
+  const pe=s.sobres.find(x=>x.id==="personales");let co=s.sobres.find(x=>x.id==="comida");
+  if(!co){co=SOB_DEFS.comida();const i=pe?s.sobres.indexOf(pe):s.sobres.length;s.sobres.splice(i,0,co);}
+  if(pe){
+    /* a. Marcar lo que salía de Personales ANTES de mover categorías */
+    st.movs.forEach(m=>{if(m.s)return;
+      if(m.t==="gasto"&&pe.cats.includes(m.c))m.s="personales";
+      else if(m.t==="dar"&&m.c!=="diezmo")m.s="personales";});
+    /* b. Saldo de Personales (misma fórmula que sobSaldo) */
+    const parte=(r,id)=>((r.partes||[]).find(p=>p.id===id)||{}).a||0;
+    const inn=s.repartos.filter(r=>r.d>=D).reduce((a,r)=>a+parte(r,"personales"),0)+s.traspasos.filter(x=>x.d>=D).reduce((a,x)=>a+(x.a==="personales"?x.monto:0)-(x.de==="personales"?x.monto:0),0);
+    const out=st.movs.filter(m=>(m.t==="gasto"||m.t==="dar")&&m.s==="personales"&&m.d>=D).reduce((a,m)=>a+m.a,0);
+    const saldo=r2(inn-out);
+    if(saldo!==0)s.traspasos.push({id:uid(),de:saldo>0?"personales":"comida",a:saldo>0?"comida":"personales",monto:Math.abs(saldo),d:t,sem,at:tk,auto:"migracion-v4"});
+    /* c. Los repartos que le dieron algo a Personales ya no se recalculan solos (su parte ya viaja en el traspaso) */
+    s.repartos.forEach(r=>{if((r.partes||[]).some(p=>p.id==="personales"))r.fijo=true;});
+    /* d. Categorías y sobre */
+    co.cats=[...new Set([...co.cats,...pe.cats])];
+    s.sobres=s.sobres.filter(x=>x!==pe);
+  }
+  co.nombre="Para gastar";
+  /* e. Reglas */
+  const R=s.reglas;R.ingreso=R.ingreso||{...REGLAS_DEF.ingreso};
+  R.ingreso.comida=r2((+R.ingreso.comida||0)+(+R.ingreso.personales||0));delete R.ingreso.personales;
+  R.diario={comida:100};
+  st.schemaV=4;return st;}
 /* Todo estado que entra (celular, respaldo, nube) pasa por aquí: se normaliza y, si es viejo, se guarda copia cruda y se migra */
 function cargar(d,raw){const st=normalize(d);
-  if((st.schemaV||1)<3){const cru=raw!=null?raw:JSON.stringify(d);
+  if((st.schemaV||1)<4){const cru=raw!=null?raw:JSON.stringify(d);
     try{if((st.schemaV||1)<2&&!localStorage.getItem("panel-santino:antes-v2"))localStorage.setItem("panel-santino:antes-v2",cru);
-      if(!localStorage.getItem("panel-santino:antes-v3"))localStorage.setItem("panel-santino:antes-v3",cru);}catch(e){}
+      if((st.schemaV||1)<3&&!localStorage.getItem("panel-santino:antes-v3"))localStorage.setItem("panel-santino:antes-v3",cru);
+      if(!localStorage.getItem("panel-santino:antes-v4"))localStorage.setItem("panel-santino:antes-v4",cru);}catch(e){}
     /* Se migra una copia: si algo falla, queda el estado viejo intacto y se reintenta en la próxima carga */
-    try{const c=JSON.parse(JSON.stringify(st));migrarV2(c);migrarV3(c);return c;}catch(e){try{console.error("migración",e);}catch(e2){}}}
+    try{const c=JSON.parse(JSON.stringify(st));migrarV2(c);migrarV3(c);migrarV4(c);return c;}catch(e){try{console.error("migración",e);}catch(e2){}}}
   return st;}
 function load(){
   let raw=null;try{raw=localStorage.getItem(KEY);}catch(e){}
@@ -952,9 +1002,9 @@ try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}c
 {const f=new Date().toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long"});$("today").textContent=f[0].toUpperCase()+f.slice(1);}
 
 /* ---------- Sobres semanales (lunes a domingo) ---------- */
-const SOB_EM={diezmo:"🙏",comida:"🥗",ahorro:"🐷",deudas:"💪",negocio:"🧴",personales:"👕",mama:"💝"};
+const SOB_EM={diezmo:"🙏",comida:"💵",ahorro:"🐷",deudas:"💪",negocio:"🧴",mama:"💝"};
 const sobEm=x=>isPend(x.id)?"⏳":SOB_EM[x.id]||"✉️";
-const FIXED_SOB=["diezmo","mama","comida","personales","ahorro","deudas","negocio"];
+const FIXED_SOB=["diezmo","mama","comida","ahorro","deudas","negocio"];
 const KEEP_SOB=["ahorro","deudas"];
 function weekStart(d){const x=d?new Date(d+"T12:00"):new Date();x.setDate(x.getDate()-((x.getDay()+6)%7));return ymd(x);}
 function weekEnd(ws){const x=new Date(ws+"T12:00");x.setDate(x.getDate()+6);return ymd(x);}
@@ -964,10 +1014,10 @@ function sobById(id){return S.settings.sobres.find(x=>x.id===id);}
 /* Un sobre real, o el sobre virtual de un gasto pendiente ("pend:id") */
 function sobAny(id){if(isPend(id)){const p=gpById(id);return p?{id,nombre:p.n,cats:[],tipo:"fijo",monto:0}:null;}return sobById(id);}
 /* Nombre de un sobre para historial: si ya no existe (ej. los que se eliminaron) no se rompe */
-const VIEJOS_NOM={colchon:"Colchón (eliminado)",camion:"Camión (eliminado)",gastosDia:"Gastos del día (eliminado)",red:"Red (eliminado)",membresias:"Membresías (eliminado)"};
+const VIEJOS_NOM={personales:"Gastos personales (eliminado)",colchon:"Colchón (eliminado)",camion:"Camión (eliminado)",gastosDia:"Gastos del día (eliminado)",red:"Red (eliminado)",membresias:"Membresías (eliminado)"};
 function sobName(id){if(isPend(id)){const p=gpById(id);return "⏳ "+(p?p.n:"pendiente");}const x=sobById(id);return x?x.nombre:VIEJOS_NOM[id]||String(id);}
 /* De qué sobre sale un movimiento: dar → su sobre (diezmo siempre del sobre Diezmo); gasto → su sobre marcado (m.s) o el que tiene su categoría */
-function movSobre(m){if(m.t==="dar")return m.s||(m.c==="diezmo"?"diezmo":"personales");
+function movSobre(m){if(m.t==="dar")return m.s||(m.c==="diezmo"?"diezmo":"comida");
   if(m.t==="gasto"){if(m.s)return m.s;const x=S.settings.sobres.find(y=>y.cats.includes(m.c));return x?x.id:null;}return null;}
 /* ¿Este movimiento le resta al sobre x? (gastos de sus categorías o marcados con él + lo que diste desde él) */
 function sale(m,x){return m.t==="gasto"?(m.s?m.s===x.id:x.cats.includes(m.c)):m.t==="dar"&&movSobre(m)===x.id;}
@@ -1052,17 +1102,17 @@ function elegible(m){return isIn(m)&&m.d>=S.settings.reglas.autoDesde;}
 function nombresY(L){return L.length>1?L.slice(0,-1).join(", ")+" y "+L[L.length-1]:L[0]||"";}
 /* Se calcula UNA vez, al registrar el ingreso: 1) diezmo, 2) pendientes (lo que toca apartar esta semana), 3) deudas 10 % si hay, y de lo que sobre mamá / diario / ahorro */
 function reparteAuto(m){if(!elegible(m))return null;
-  const R=S.settings.reglas,a=m.a,dz=sobById("diezmo"),pct=dz?+dz.monto||0:0,diezmo=r2(a*pct/100),partes=[],falt=[];let left=r2(a-diezmo);
+  const R=S.settings.reglas,a=m.a,dz=sobById("diezmo"),pct=dz?+dz.monto||0:0,diezmo=Math.round(a*pct/100),partes=[],falt=[];let left=r2(a-diezmo);
   if(diezmo>0)partes.push({id:"diezmo",a:diezmo});
-  if(left>0)gpAbiertos().forEach(p=>{const need=gpApartar(p,m.d),x=r2(Math.min(need,Math.max(0,left)));
-    if(x>0){partes.push({id:gpId(p),a:x,falta:r2(need-x)});left=r2(left-x);}
-    if(need-x>0.004)falt.push(money(need-x)+" para "+p.n);});
+  if(left>0)gpAbiertos().forEach(p=>{const need=gpApartar(p,m.d),x=Math.min(Math.ceil(need),Math.floor(left));
+    if(x>0){partes.push({id:gpId(p),a:x,falta:Math.max(0,r2(need-x))});left=r2(left-x);}
+    if(need-x>=0.5)falt.push(money(need-x)+" para "+p.n);});
   if(left>0){let rest=left;
-    if(dActivas().length&&sobById("deudas")&&R.deudas>0){const x=r2(left*Math.min(100,R.deudas)/100);if(x>0){partes.push({id:"deudas",a:x});rest=r2(left-x);}}
+    if(dActivas().length&&sobById("deudas")&&R.deudas>0){const x=Math.min(Math.round(left*Math.min(100,R.deudas)/100),Math.floor(left));if(x>0){partes.push({id:"deudas",a:x});rest=r2(left-x);}}
     const by={};Object.keys(R.ingreso).forEach(k=>{if(R.ingreso[k]>0){const id=sobById(k)?k:"ahorro";by[id]=(by[id]||0)+R.ingreso[k];}});
     const sum=Object.values(by).reduce((t,v)=>t+v,0);if(sum<100)by.ahorro=(by.ahorro||0)+(100-sum);
     const tot=Math.max(sum,100),sub=[];
-    S.settings.sobres.forEach(x=>{if(by[x.id])sub.push({id:x.id,a:r2(rest*by[x.id]/tot)});});
+    S.settings.sobres.forEach(x=>{if(by[x.id])sub.push({id:x.id,a:Math.floor(rest*by[x.id]/tot)});});
     const resid=r2(rest-sub.reduce((t,p)=>t+p.a,0));
     if(resid!==0){const ah=sub.find(p=>p.id==="ahorro");if(ah)ah.a=r2(ah.a+resid);else sub.push({id:"ahorro",a:resid});}
     sub.forEach(p=>{if(p.a>0)partes.push(p);});}
@@ -1114,11 +1164,11 @@ function sigIngreso(){const t=today(),y=+t.slice(0,4),mo=+t.slice(5,7)-1;let bes
   for(let k=0;k<3;k++){const f=new Date(y,mo+k,1),L=new Date(f.getFullYear(),f.getMonth()+1,0).getDate();
     S.settings.quinDias.forEach(q=>{const dd=q==="fin"?L:Math.min(Math.max(1,+q||1),L),ds=ymd(new Date(f.getFullYear(),f.getMonth(),dd));if(ds>t&&(!best||ds<best))best=ds;});}
   return best||addDays(t,15);}
-function hoyLlevar(){const nx=sigIngreso(),dias=Math.max(1,diasEntre(today(),nx)),c=sobSaldo("comida"),p=sobSaldo("personales");
-  return{total:Math.max(0,(c+p)/dias),comida:Math.max(0,c/dias),personales:Math.max(0,p/dias),dias,siguienteIngreso:nx};}
+function hoyLlevar(){const nx=sigIngreso(),dias=Math.max(1,diasEntre(today(),nx)),c=sobSaldo("comida");
+  return{total:Math.max(0,c/dias),saldo:c,dias,siguienteIngreso:nx};}
 function renderHoy(){const H=hoyLlevar();
-  $("gastarHoy").innerHTML='<small>Hoy puedes llevar</small><div class="big num">'+money(H.total)+'</div><p class="sub num">Comida '+money(H.comida)+' · Para ti '+money(H.personales)+'</p><p class="sub">Siguiente quincena: '+esc(nice(H.siguienteIngreso))+' ('+H.dias+(H.dias===1?" día":" días")+')</p>';}
-$("sobMini").addEventListener("click",e=>{if(e.target.closest(".mini-row,.cua-go"))go("sobres");});
+  $("gastarHoy").innerHTML='<small>Hoy puedes llevar</small><div class="big num">'+money(H.total)+'</div><p class="sub num">En Para gastar tienes '+money2(H.saldo)+'</p><p class="sub">Siguiente quincena: '+esc(nice(H.siguienteIngreso))+' ('+H.dias+(H.dias===1?" día":" días")+')</p>';}
+$("sobMini").addEventListener("click",e=>{if(e.target.closest(".cua-go")){go("sobres");$("masOpc").open=true;setTimeout(()=>$("cuaCard").scrollIntoView({block:"center"}),50);}else if(e.target.closest(".mini-row"))go("sobres");});
 $("sobSee").onclick=()=>go("sobres");
 
 /* ---------- Cuadre: dinero real vs sobres ---------- */
@@ -1152,12 +1202,12 @@ function cuaPaint(){const left=cuaLeft(),q=CU.mode==="quita",sa=CU.mode==="saldo
 function openCua(mode){let total,plan={};
   if(mode==="rep"){total=sinRepartir();if(total<=0)return;plan=planCuadre(total,"actual").by;}
   else if(mode==="quita"){const need=-sinRepartir();if(need<=0)return;total=need;let r=need;
-    const L=S.settings.sobres.filter(x=>x.id!=="diezmo"&&disp(x.id)>=1),order=[...L.filter(x=>x.id==="ahorro"),...L.filter(x=>x.id!=="ahorro").reverse()];
+    const L=S.settings.sobres.filter(x=>x.id!=="diezmo"&&disp(x.id)>0.004),order=[...L.filter(x=>x.id==="ahorro"),...L.filter(x=>x.id!=="ahorro").reverse()];
     order.forEach(x=>{const a=Math.min(disp(x.id),r);plan[x.id]=a;r-=a;});}
   else if(mode==="saldos"){total=r2(haveNow()-pendTotal());}
   else{total=Math.max(0,Math.round(haveNow()-Math.max(0,sobSaldo("diezmo"))-pendTotal()-gpTotal()));plan=planCuadre(total,"cero").by;}
   CU={mode,total,vals:{},max:{},ids:[]};
-  S.settings.sobres.forEach(x=>{if(mode==="quita"){if(x.id==="diezmo"||disp(x.id)<1)return;CU.max[x.id]=disp(x.id);}
+  S.settings.sobres.forEach(x=>{if(mode==="quita"){if(x.id==="diezmo"||disp(x.id)<=0.004)return;CU.max[x.id]=disp(x.id);}
     CU.ids.push(x.id);CU.vals[x.id]=mode==="saldos"?r2(sobSaldo(x.id)):(plan[x.id]||0);});
   if(mode==="saldos")gpAbiertos().forEach(p=>{CU.ids.push(gpId(p));CU.vals[gpId(p)]=r2(gpSaldo(gpId(p)));});
   $("cuaTitle").textContent=mode==="rep"?"Repartir lo que no está en sobres":mode==="quita"?"Quitar de un sobre":mode==="saldos"?"Poner saldos iniciales":"Empezar de cero";
@@ -1186,6 +1236,7 @@ $("cuaGo").onclick=()=>{if(!CU||$("cuaGo").disabled)return;const mode=CU.mode;
   toast(mode==="saldos"?(sinRepartir()?"Saldos guardados. Falta cuadrar con tu dinero real":"Listo: tus saldos cuadran con tu dinero"):mode==="reset"?"Listo: empezaste de cero con "+money(rec.monto):mode==="quita"?"Quitaste "+money(rec.monto)+" de tus sobres":"Repartiste "+money(rec.monto),()=>{S.settings.repartos=S.settings.repartos.filter(r=>r.id!==rec.id);persist();renderAll();toast("Listo, se quitó");});};
 
 function renderSobres(){const ws=weekStart(),we=weekEnd(ws),dl=daysLeftWeek();
+  placeSob($("dBlock"),dActivas().length>0);placeSob($("cobrosSob"),$("cobrosSob").innerHTML.trim()!=="");
   const a=new Date(ws+"T12:00"),b=new Date(we+"T12:00"),mo=d=>d.toLocaleDateString("es-MX",{month:"long"});
   $("sobSub").textContent="Semana del "+a.getDate()+(mo(a)!==mo(b)?" de "+mo(a):"")+" al "+b.getDate()+" de "+mo(b)+". "+(dl===1?"Hoy es el último día.":"Quedan "+dl+" días.");
   const pend=sinRepIngresos(),pt=pend.reduce((t,m)=>t+m.a,0);
@@ -1200,9 +1251,9 @@ function renderSobres(){const ws=weekStart(),we=weekEnd(ws),dl=daysLeftWeek();
     const desc=hint(x.id)||(x.cats.length?catNames(x):"Sin categorías"),line="Esta semana entró "+money(W.entro)+" y gastaste "+money(W.gasto)+".";
     const w=W.entro>0?W.gasto/W.entro:0,st=sal<0?"over":"";
     return '<article class="sobre '+st+'"><div class="sobre-h"><div><h3>'+sobEm(x)+' '+esc(x.nombre)+'</h3><small>'+esc(desc)+'</small></div>'
-      +'<div class="amt num">'+money(sal)+'<span>en el sobre</span></div></div>'
+      +'<div class="amt num">'+money2(sal)+'<span>en el sobre</span></div></div>'
       +'<div class="bar"><i class="'+(w>1?"over":"save-bar")+'" style="width:'+barW(w)+'"></i></div><p>'+line+'</p>'
-      +'<div class="sob-f"><span class="tl">'+trasNote(x.id,KEEP_SOB.includes(x.id),ws)+'</span>'+(x.id!=="diezmo"&&disp(x.id)>=1?'<button class="link" data-pasar="'+esc(x.id)+'">Pasar</button>':'')+'</div></article>';}).join("");
+      +'<div class="sob-f"><span class="tl">'+trasNote(x.id,KEEP_SOB.includes(x.id),ws)+'</span>'+(x.id!=="diezmo"&&disp(x.id)>0.004?'<button class="link" data-pasar="'+esc(x.id)+'">Pasar</button>':'')+'</div></article>';}).join("");
   const rec=S.settings.traspasos.filter(x=>x.sem>=addDays(ws,-21)&&x.auto!=="pendiente").sort((a,b)=>b.d.localeCompare(a.d)||b.at-a.at),nm=id=>esc(sobName(id));
   $("trasBlock").hidden=!rec.length;
   $("trasList").innerHTML=rec.map(x=>'<div class="tras-row"><span><b class="num">'+money(x.monto)+'</b> de '+nm(x.de)+' a '+nm(x.a)+'<small>'+(x.d===today()?"Hoy":esc(fmtDay(x.d)))+'</small></span><button data-tdel="'+esc(x.id)+'" aria-label="Quitar este traspaso">×</button></div>').join("");}
@@ -1214,33 +1265,36 @@ $("sobPend").addEventListener("click",e=>{if(e.target.closest("#pendGo"))openRep
 /* ---------- Pasar dinero entre sobres (nunca el diezmo) ---------- */
 const sobTr=()=>S.settings.sobres.filter(x=>x.id!=="diezmo");
 const sobDest=()=>S.settings.sobres.concat(gpAbiertos().map(p=>sobAny(gpId(p))));
-const disp=id=>Math.floor(r2(sobSaldo(id)));
+const disp=id=>r2(Math.max(0,sobSaldo(id)));
+const money2=n=>Math.abs(n-Math.round(n))>0.004?new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",minimumFractionDigits:2,maximumFractionDigits:2}).format(n):money(n);
 function paintTrasA(reset){const de=$("trasDe").value,cur=$("trasA").value,L=sobDest().filter(x=>x.id!==de);
   const neg=L.filter(x=>sobSaldo(x.id)<0).sort((a,b)=>sobSaldo(a.id)-sobSaldo(b.id))[0];
-  $("trasA").innerHTML=L.map(x=>{const v=sobSaldo(x.id);return '<option value="'+esc(x.id)+'">'+(v<0?"⚠ ":"")+sobEm(x)+" "+esc(x.nombre)+" · "+money(v)+'</option>';}).join("");
+  $("trasA").innerHTML=L.map(x=>{const v=sobSaldo(x.id);return '<option value="'+esc(x.id)+'">'+(v<0?"⚠ ":"")+sobEm(x)+" "+esc(x.nombre)+" · "+money2(v)+'</option>';}).join("");
   $("trasA").value=!reset&&L.some(x=>x.id===cur)?cur:(neg?neg.id:(L[0]||{}).id);}
-function paintTras(){const de=$("trasDe").value,a=$("trasA").value,av=disp(de),m=Math.round(+$("trasMonto").value||0),sa=a?sobSaldo(a):0,falta=sa<0?Math.ceil(-sa):0;
+function paintTras(){const de=$("trasDe").value,a=$("trasA").value,av=disp(de),m=r2(+$("trasMonto").value||0),sa=a?sobSaldo(a):0,falta=sa<0?Math.ceil(-sa):0;
   const xd=sobAny(de),xa=sobAny(a);
-  $("trasFalta").hidden=!(falta>0);$("trasFalta").textContent="Lo que falta ("+money(Math.min(falta,av))+")";$("trasTodo").textContent="Todo ("+money(av)+")";
-  $("trasMsg").textContent=!xa?"No hay otro sobre al que pasar.":m>av?"Solo hay "+money(av)+" disponible en "+(xd?xd.nombre:"ese sobre")+".":(+$("trasMonto").value<0?"El monto debe ser mayor a cero.":"Disponible en "+(xd?xd.nombre:"ese sobre")+": "+money(av)+".");
-  $("trasMsg").style.color=m>av?"var(--coral)":"";
-  $("trasGo").disabled=!(xa&&m>0&&m<=av);$("trasGo").textContent=m>0?"Pasar "+money(m):"Pasar";}
-function openTras(from){const src=sobTr().filter(x=>disp(x.id)>=1);
+  $("trasFalta").hidden=!(falta>0);$("trasFalta").textContent="Lo que falta ("+money2(Math.min(falta,av))+")";$("trasTodo").textContent="Todo ("+money2(av)+")";
+  $("trasMsg").textContent=!xa?"No hay otro sobre al que pasar.":m>av+0.001?"Solo hay "+money2(av)+" disponible en "+(xd?xd.nombre:"ese sobre")+".":(+$("trasMonto").value<0?"El monto debe ser mayor a cero.":"Disponible en "+(xd?xd.nombre:"ese sobre")+": "+money2(av)+".");
+  $("trasMsg").style.color=m>av+0.001?"var(--coral)":"";
+  $("trasGo").disabled=!(xa&&m>0&&m<=av+0.001);$("trasGo").textContent=m>0?"Pasar "+money2(m):"Pasar";}
+function openTras(from){const src=sobTr().filter(x=>disp(x.id)>0.004);
   if(!src.length)return toast("No hay dinero disponible en tus sobres");
-  $("trasDe").innerHTML=src.map(x=>'<option value="'+esc(x.id)+'">'+sobEm(x)+" "+esc(x.nombre)+" · "+money(sobSaldo(x.id))+'</option>').join("");
+  $("trasDe").innerHTML=src.map(x=>'<option value="'+esc(x.id)+'">'+sobEm(x)+" "+esc(x.nombre)+" · "+money2(sobSaldo(x.id))+'</option>').join("");
   $("trasDe").value=src.some(x=>x.id===from)?from:src[0].id;paintTrasA(true);$("trasMonto").value="";paintTras();openPanel("trasSheet");}
 $("trasOpen").onclick=()=>openTras();
 $("sobList").addEventListener("click",e=>{const b=e.target.closest("[data-pasar]");if(b)openTras(b.dataset.pasar);});
 $("trasDe").addEventListener("change",()=>{paintTrasA(false);paintTras();});
 $("trasA").addEventListener("change",paintTras);
-$("trasMonto").addEventListener("input",paintTras);
+$("trasMonto").addEventListener("input",()=>{armed=null;paintTras();});
 $("trasFalta").onclick=()=>{const sa=sobSaldo($("trasA").value);$("trasMonto").value=Math.min(sa<0?Math.ceil(-sa):0,disp($("trasDe").value));paintTras();};
 $("trasTodo").onclick=()=>{$("trasMonto").value=disp($("trasDe").value);paintTras();};
 $("trasLater").onclick=()=>closePanel("trasSheet");
-$("trasGo").onclick=()=>{const de=$("trasDe").value,a=$("trasA").value,m=Math.round(+$("trasMonto").value||0),xd=sobAny(de),xa=sobAny(a);
-  if(!(xd&&xa&&de!==a&&de!=="diezmo"&&m>0&&m<=disp(de)))return paintTras();
+$("trasGo").onclick=()=>{const de=$("trasDe").value,a=$("trasA").value,m=r2(+$("trasMonto").value||0),xd=sobAny(de),xa=sobAny(a);
+  if(!(xd&&xa&&de!==a&&de!=="diezmo"&&m>0&&m<=disp(de)+0.001))return paintTras();
+  const resto=r2(disp(de)-m);
+  if(resto<1&&!confirmTwice($("trasGo"),"Vas a dejar "+xd.nombre+" en "+money2(Math.max(0,resto))+". Toca otra vez para confirmar"))return;
   const rec={id:uid(),de,a,monto:m,d:today(),sem:weekStart(),at:Date.now()};S.settings.traspasos.push(rec);persist();closePanel("trasSheet");renderAll();
-  toast("Pasaste "+money(m)+" de "+xd.nombre+" a "+xa.nombre,()=>{S.settings.traspasos=S.settings.traspasos.filter(x=>x.id!==rec.id);persist();renderAll();toast("Listo, se quitó");});};
+  toast("Pasaste "+money2(m)+" de "+xd.nombre+" a "+xa.nombre,()=>{S.settings.traspasos=S.settings.traspasos.filter(x=>x.id!==rec.id);persist();renderAll();toast("Listo, se quitó");});};
 $("trasList").addEventListener("click",e=>{const b=e.target.closest("[data-tdel]");if(!b)return;const rec=S.settings.traspasos.find(x=>x.id===b.dataset.tdel);if(!rec)return;
   if(!confirmTwice(b,"Toca otra vez para quitar este traspaso"))return;
   S.settings.traspasos=S.settings.traspasos.filter(x=>x!==rec);persist();renderAll();
@@ -1308,25 +1362,21 @@ $("sobEd").addEventListener("click",e=>{const b=e.target.closest("button");if(!b
   else{const other=S.settings.sobres.find(y=>y!==x&&y.cats.includes(c));if(other){other.cats=other.cats.filter(y=>y!==c);toast((ALL[c]||{n:c}).n+" se pasó de "+other.nombre+" a "+x.nombre);}x.cats.push(c);}
   persist();renderSobEd();renderAll();});
 /* ---------- Ajustes: reparto automático ---------- */
-/* Lo que sobra (después del diezmo y de tus pendientes): Mamá / Diario / Ahorro. Diario se divide en Comida / Personales. reglas.ingreso se calcula de ahí. */
-function ingresoDe(mama,diario,ahorro,dia){const R=S.settings.reglas,pe=r2(diario*dia.personales/100);R.ingreso={mama,comida:r2(diario-pe),personales:pe,ahorro};R.diario={comida:dia.comida,personales:dia.personales};}
-function reglaSum(){const I=S.settings.reglas.ingreso,n=r2(I.mama+I.comida+I.personales+I.ahorro);return "Suma: "+n+" %"+(n<100?". Lo que falte va a Ahorro":n>100?". Pasa de 100 %, se ajusta solo":"");}
+/* Lo que sobra (después del diezmo y de tus pendientes): Mamá / Para gastar / Ahorro. */
+function ingresoDe(mama,comida,ahorro){const R=S.settings.reglas;R.ingreso={mama,comida,ahorro};R.diario={comida:100};}
+function reglaSum(){const I=S.settings.reglas.ingreso,n=r2(I.mama+I.comida+I.ahorro);return "Suma: "+n+" %"+(n<100?". Lo que falte va a Ahorro":n>100?". Pasa de 100 %, se ajusta solo":"");}
 function renderReglas(){const R=S.settings.reglas,I=R.ingreso,dz=sobById("diezmo"),inp=(a,v,l)=>'<label class="field"><span>'+l+'</span><input class="input num" type="number" inputmode="decimal" min="0" max="100" step="any" '+a+' value="'+v+'"></label>';
   $("reglasEd").innerHTML=(dz?inp('data-dz="1"',+dz.monto||0,"Diezmo (% de todo lo que entra)"):'')
     +'<p class="help">Cada venta o ingreso se reparte solo: primero el diezmo, luego lo que toca apartar esta semana para tus gastos pendientes y lo que sobra se divide así.</p>'
     +inp('data-deu="1"',R.deudas,"💪 Deudas (% de lo que sobra, solo si tienes deudas)")
     +'<div style="display:flex;flex-direction:column;gap:10px"><h3 style="margin:0;font:700 15px var(--round)">Lo que sobra</h3>'
-    +inp('data-ri="mama"',I.mama,"💝 Mamá")+inp('data-ri="diario"',r2(I.comida+I.personales),"☀️ Diario")+inp('data-ri="ahorro"',I.ahorro,"🐷 Ahorro")
-    +'<p class="help num" data-sum="1">'+reglaSum()+'</p></div>'
-    +'<div style="display:flex;flex-direction:column;gap:10px"><h3 style="margin:0;font:700 15px var(--round)">Diario se divide en</h3>'
-    +inp('data-rd="comida"',R.diario.comida,"🥗 Comida")+inp('data-rd="personales"',R.diario.personales,"👕 Personales")+'</div>';}
+    +inp('data-ri="mama"',I.mama,"💝 Mamá")+inp('data-ri="comida"',I.comida,"💵 Para gastar")+inp('data-ri="ahorro"',I.ahorro,"🐷 Ahorro")
+    +'<p class="help num" data-sum="1">'+reglaSum()+'</p></div>';}
 $("reglasEd").addEventListener("change",e=>{const t=e.target,R=S.settings.reglas,v=Math.min(100,Math.max(0,r2(+t.value||0)));t.value=v;
-  const I=R.ingreso,diario=()=>r2(I.comida+I.personales);
+  const I=R.ingreso;
   if(t.dataset.dz){const dz=sobById("diezmo");if(!dz)return;dz.monto=Math.round(v);t.value=dz.monto;}
   else if(t.dataset.deu)R.deudas=v;
-  else if(t.dataset.ri){const m=t.dataset.ri;ingresoDe(m==="mama"?v:I.mama,m==="diario"?v:diario(),m==="ahorro"?v:I.ahorro,R.diario);const s=document.querySelector("[data-sum]");if(s)s.textContent=reglaSum();}
-  else if(t.dataset.rd){const k=t.dataset.rd,o=k==="comida"?"personales":"comida",d2={comida:R.diario.comida,personales:R.diario.personales};d2[k]=v;d2[o]=r2(100-v);
-    ingresoDe(I.mama,diario(),I.ahorro,d2);const oi=document.querySelector('[data-rd="'+o+'"]');if(oi)oi.value=d2[o];}
+  else if(t.dataset.ri){const m=t.dataset.ri;ingresoDe(m==="mama"?v:I.mama,m==="comida"?v:I.comida,m==="ahorro"?v:I.ahorro);const s=document.querySelector("[data-sum]");if(s)s.textContent=reglaSum();}
   else return;
   persist();renderAll();if(t.dataset.dz)renderSobEd();toast("Guardado");});
 $("sobAdd").onclick=()=>{const x={id:"s"+uid(),nombre:"Sobre nuevo",monto:0,cats:[],tipo:"fijo"};S.settings.sobres.push(x);persist();renderSobEd();
@@ -1447,7 +1497,7 @@ function resumen(){const mk=monthKey(today()),ms=inMonth(mk),sum=f=>ms.filter(f)
     sobres:S.settings.sobres.map(x=>({id:x.id,nombre:x.nombre,saldo:r2(sobSaldo(x.id))})),
     pendientes:gpAbiertos().map(p=>({nombre:p.n,monto:p.monto,fecha:p.fecha,apartado:gpSaldo(gpId(p)),apartaEstaSemana:gpApartar(p),atrasado:gpAtrasado(p)})),
     deudas:(()=>{const L=S.settings.deudas;return{totalDebes:r2(L.reduce((t,d)=>t+dFalta(d),0)),pagado:r2(L.reduce((t,d)=>t+dPagado(d),0)),enSobre:r2(sobSaldo("deudas")),lista:L.map(d=>({nombre:d.n,total:d.total,falta:dFalta(d),liquidada:!!d.liquidada}))};})(),
-    hoyPuedesLlevar:{total:r2(H.total),comida:r2(H.comida),personales:r2(H.personales),siguienteIngreso:H.siguienteIngreso},
+    hoyPuedesLlevar:{total:r2(H.total),enParaGastar:r2(H.saldo),dias:H.dias,siguienteIngreso:H.siguienteIngreso},
     impulsivosSemana:impSem(),
     suscripcionesAlMes:memMensual(),
     proximosCobros:subs.map(m=>({servicio:m.nombre,monto:precioMem(m),promo:promoOn(m)?{cobrosRestantes:m.promoCobros,luego:m.monto}:null,frecuencia:frecTx(m),fecha:m.prox,pruebaGratis:m.prueba,cancelarAntesDe:m.finPrueba||null})),
@@ -1515,7 +1565,7 @@ function renderRevisar(){const L=sugVis();$("revBlock").hidden=!L.length;
       +(m?'<div class="acts">'+(a>0?'':'<input class="input num" type="number" inputmode="numeric" min="0" placeholder="Pesos" aria-label="Cuánto te cobraron en pesos">')+'<button class="ok" data-cobro="1">Anotar cobro'+(a>0?" · "+money(a):"")+'</button><button class="no" data-noes="1">No es eso</button><button class="no" data-no="1">Ignorar</button></div>'
         :'<div class="acts"><input class="input num" type="number" inputmode="numeric" min="0" placeholder="Pesos" aria-label="Cuánto te cobran en pesos" value="'+(mx&&+s.monto?Math.round(+s.monto):"")+'"><button class="ok" data-ok="1">Aceptar como membresía</button></div>')
       +'<div class="acts" style="justify-content:flex-end"><button class="no" data-compra="1">Es una compra</button>'+(m?'':'<button class="no" data-no="1">Ignorar</button>')+'</div></div>';}).join("");}
-$("revIni").addEventListener("click",e=>{if(e.target.closest("[data-rev]")){go("sobres");setTimeout(()=>$("revBlock").scrollIntoView({block:"start"}),50);}});
+$("revIni").addEventListener("click",e=>{if(e.target.closest("[data-rev]")){go("sobres");$("masOpc").open=true;setTimeout(()=>$("revBlock").scrollIntoView({block:"start"}),50);}});
 $("revList").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const card=b.closest(".sug"),s=(sync.sug||[]).find(x=>x.id===card.dataset.sid);if(!s)return;
   if(b.dataset.no){S.settings.sugDec[s.id]="no";persist();renderRevisar();toast("Ignorada",()=>{delete S.settings.sugDec[s.id];persist();renderRevisar();});return;}
   if(b.dataset.noes){noEs.add(s.id);renderRevisar();return;}
@@ -1825,9 +1875,13 @@ applyTheme(S.settings.theme);
 const VIEWS=["inicio","movs","sobres","biz","mas"];
 function go(v){VIEWS.forEach(k=>$("v-"+k).hidden=k!==v);
   if(v==="mas"){renderReglas();renderSobEd();renderMemEd();renderNube();}
-  document.querySelectorAll(".tab,.gear").forEach(t=>{if(t.dataset.v===v)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current");});
+  document.querySelectorAll(".tab,.gear").forEach(t=>{if(t.dataset.v===v||(v==="biz"&&t.dataset.v==="sobres"))t.setAttribute("aria-current","page");else t.removeAttribute("aria-current");});
   window.scrollTo(0,0);}
 document.querySelectorAll(".tab,.gear").forEach(t=>t.addEventListener("click",()=>go(t.dataset.v)));
+$("bizOpen").onclick=()=>go("biz");
+/* Deudas (si hay activas) y cobros de suscripciones (si hay) se ven arriba; si no, van dentro de "Más opciones" */
+function placeSob(el,visible){const dest=visible?$("sobList").parentNode:$("masBody");if(el.parentNode===dest)return;
+  if(visible)dest.insertBefore(el,$("sobList"));else dest.insertBefore(el,$("masBody").firstChild);}
 
 /* ---------- Hoja para anotar ---------- */
 let F={t:"gasto",c:null,a:"",id:null,s:null};
@@ -1866,7 +1920,7 @@ function gastoPicks(){const seen=new Set(),vis=c=>c&&(!c.old||c.id===F.c),btn=c=
 /* Ofrenda: de qué sobre sale (todos menos Diezmo y Membresías) */
 function paintSobSel(){const show=F.t==="dar"&&F.c==="ofrenda",L=S.settings.sobres.filter(x=>x.id!=="diezmo");$("sobSel").hidden=!show;if(!show)return;
   $("sobFrom").innerHTML=L.map(x=>'<option value="'+esc(x.id)+'">'+sobEm(x)+" "+esc(x.nombre)+'</option>').join("");
-  const v=L.some(x=>x.id===F.s)?F.s:L.some(x=>x.id==="personales")?"personales":(L[0]||{}).id;$("sobFrom").value=v;F.s=v;}
+  const v=L.some(x=>x.id===F.s)?F.s:L.some(x=>x.id==="comida")?"comida":(L[0]||{}).id;$("sobFrom").value=v;F.s=v;}
 function setType(t,keepCat){
   if(F.auto&&t!=="ingreso"){F.a="";F.auto=false;}
   F.t=t;
@@ -1922,7 +1976,7 @@ function saveMov(repartir){
     toast("Listo: ahora tienes "+money(haveNow()),()=>{S.movs=S.movs.filter(x=>x.id!==rec.id);persist();renderAll();toast("Listo, se quitó");});return;}
   const a=+F.a;if(!(a>0&&F.c))return;
   const isNew=!F.id,cur=weekStart(),sid=isNew?F.sugId:null;
-  const org=F.t==="dar"?(F.c==="diezmo"?"diezmo":(sobById(F.s)?F.s:"personales")):null;   /* sobre de origen cuando diste */
+  const org=F.t==="dar"?(F.c==="diezmo"?"diezmo":(sobById(F.s)?F.s:"comida")):null;   /* sobre de origen cuando diste */
   const touched=()=>S.settings.sobres.filter(x=>x.tipo==="fijo"&&x.id!=="ahorro"&&(F.t==="dar"?x.id===org:x.cats.includes(F.c))).map(x=>sobInfo(x,cur));
   const before=touched();
   const rec={id:F.id||uid(),t:F.t,c:F.c,a,n:$("note").value.trim(),d:$("date").value||today(),at:Date.now()};
