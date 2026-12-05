@@ -186,7 +186,7 @@ h2{font:700 18px/1.2 var(--round);margin:0}
 .pend button{flex:none;background:var(--mango);color:#17352C;font:700 15px var(--round);padding:10px 16px;border-radius:14px;transition:transform 140ms var(--ease-out)}
 .pend button:active{transform:scale(.96)}
 .gp.over{box-shadow:inset 0 0 0 1.5px var(--coral)}
-.gp.top{box-shadow:inset 0 0 0 1.5px var(--leaf)}
+.gp.gp-top{box-shadow:inset 0 0 0 1.5px var(--leaf)}
 .gp-acts{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
 .gp-acts .ok{background:var(--ink);color:var(--paper);font:700 14px var(--round);padding:9px 18px;border-radius:12px;transition:transform 140ms var(--ease-out)}
 .gp-acts .ok:active{transform:scale(.96)}
@@ -1227,7 +1227,7 @@ function planCuadre(monto,base){let left=Math.max(0,Math.round(monto));const ws=
 function renderCua(){const el=$("cuaCard");if(!el)return;const have=haveNow(),sr=sinRepartir();let h;
   const head='<div class="t">Tu dinero real <span>· Tienes '+money(have)+' · En sobres '+money(sobTotal())+'</span></div>';
   if(sr>0)h='<div class="row"><div><b class="num">Sin repartir: '+money(sr)+'</b></div><button data-cua="rep">Repartir</button></div>';
-  else if(sr<0)h='<div class="row"><div><b class="num">Faltan '+money(-sr)+'</b><p>Tus sobres tienen más que tu dinero real</p></div><button data-cua="quita">Quitar de un sobre</button></div>';
+  else if(sr<0)h='<div class="row"><div><b class="num">Faltan '+money(-sr)+'</b><p>Tus sobres tienen más que tu dinero real</p></div><button data-cua="quita">Quitar</button></div>';
   else h='<p class="ok">✓ Tus sobres cuadran con tu dinero</p>';
   el.innerHTML='<div class="cua">'+head+h+'<button class="link" data-cua="saldos">Poner saldos iniciales</button><button class="link" data-cua="reset">Empezar de cero con mi dinero real</button></div>';}
 let CU=null;
@@ -1241,22 +1241,25 @@ function cuaPaint(){const left=cuaLeft(),q=CU.mode==="quita",sa=CU.mode==="saldo
   $("cuaLeft").style.color=ok?"":"var(--coral)";$("cuaRest").hidden=q||ok;$("cuaRest").textContent=left<0?"Quitar lo que sobra de Ahorro":"Poner el resto en Ahorro";
   $("cuaGo").disabled=sa?false:(!ok||CU.total<=0&&CU.mode!=="reset");
   $("cuaGo").textContent=sa?"Guardar saldos":CU.mode==="reset"?"Empezar de cero":q?"Quitar "+money(CU.total):"Repartir "+money(CU.total);}
+/* Pagos apartados de los que se puede quitar al cuadrar: primero los que vencen más tarde */
+const quitaPend=()=>gpAbiertos().filter(p=>gpSaldo(gpId(p))>0.004).sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha))).map(p=>sobAny(gpId(p)));
 function openCua(mode){let total,plan={};
   if(mode==="rep"){total=sinRepartir();if(total<=0)return;plan=planCuadre(total,"actual").by;}
   else if(mode==="quita"){const need=-sinRepartir();if(need<=0)return;total=need;let r=need;
-    const L=S.settings.sobres.filter(x=>x.id!=="diezmo"&&disp(x.id)>0.004),order=[...L.filter(x=>x.id==="ahorro"),...L.filter(x=>x.id!=="ahorro").reverse()];
-    order.forEach(x=>{const a=Math.min(disp(x.id),r);plan[x.id]=a;r-=a;});}
+    const L=S.settings.sobres.filter(x=>x.id!=="diezmo"&&disp(x.id)>0.004),P=quitaPend(),order=[...L.filter(x=>x.id==="ahorro"),...L.filter(x=>x.id!=="ahorro").reverse(),...P];
+    order.forEach(x=>{const a=r2(Math.min(disp(x.id),r));plan[x.id]=a;r=r2(r-a);});}
   else if(mode==="saldos"){total=r2(haveNow()-pendTotal());}
   else{total=Math.max(0,Math.round(haveNow()-Math.max(0,sobSaldo("diezmo"))-pendTotal()-gpTotal()));plan=planCuadre(total,"cero").by;}
   CU={mode,total,vals:{},max:{},ids:[]};
   S.settings.sobres.forEach(x=>{if(mode==="quita"){if(x.id==="diezmo"||disp(x.id)<=0.004)return;CU.max[x.id]=disp(x.id);}
     CU.ids.push(x.id);CU.vals[x.id]=mode==="saldos"?r2(sobSaldo(x.id)):(plan[x.id]||0);});
   if(mode==="saldos")gpAbiertos().forEach(p=>{CU.ids.push(gpId(p));CU.vals[gpId(p)]=r2(gpSaldo(gpId(p)));});
+  if(mode==="quita")quitaPend().forEach(x=>{CU.max[x.id]=disp(x.id);CU.ids.push(x.id);CU.vals[x.id]=plan[x.id]||0;});
   $("cuaTitle").textContent=mode==="rep"?"Repartir lo que no está en sobres":mode==="quita"?"Quitar de un sobre":mode==="saldos"?"Poner saldos iniciales":"Empezar de cero";
   $("cuaAmt").textContent=money(total);
-  $("cuaSub").textContent=mode==="rep"?"Es dinero que tienes y no está en ningún sobre. Puedes cambiar cuánto va a cada uno.":mode==="quita"?"Tus sobres suman más que tu dinero real. Elige de cuál sale.":mode==="saldos"?"El diezmo de lo que ya tienes ya está separado: pon en Diezmo lo que tengas apartado. Cada sobre y cada pendiente muestra lo que tiene hoy; cámbialo a lo que de verdad hay.":"Todos los sobres (menos el diezmo) quedan en $0 y se reparten tus "+money(total)+" otra vez. El diezmo y tus gastos pendientes no se tocan, pero puedes sumarle al diezmo.";
+  $("cuaSub").textContent=mode==="rep"?"Es dinero que tienes y no está en ningún sobre. Puedes cambiar cuánto va a cada uno.":mode==="quita"?"Tus sobres y pagos apartados suman más que tu dinero real. Elige de dónde sale.":mode==="saldos"?"El diezmo de lo que ya tienes ya está separado: pon en Diezmo lo que tengas apartado. Cada sobre y cada pendiente muestra lo que tiene hoy; cámbialo a lo que de verdad hay.":"Todos los sobres (menos el diezmo) quedan en $0 y se reparten tus "+money(total)+" otra vez. El diezmo y tus gastos pendientes no se tocan, pero puedes sumarle al diezmo.";
   $("cuaList").innerHTML=CU.ids.map(id=>{const x=sobAny(id);
-    const note=mode==="quita"?"En el sobre hay "+money(CU.max[id]):mode==="saldos"?"Hoy tiene "+money(sobSaldo(id)):mode==="reset"?(id==="diezmo"?"Hoy tiene "+money(sobSaldo(id))+" (no se toca)":"Hoy tiene "+money(sobSaldo(id))):(id==="diezmo"?"Opcional: lo que quieras sumar":"");
+    const note=mode==="quita"?(String(id).startsWith("pend:")?"Tiene apartado "+money2(CU.max[id]):"En el sobre hay "+money2(CU.max[id])):mode==="saldos"?"Hoy tiene "+money(sobSaldo(id)):mode==="reset"?(id==="diezmo"?"Hoy tiene "+money(sobSaldo(id))+" (no se toca)":"Hoy tiene "+money(sobSaldo(id))):(id==="diezmo"?"Opcional: lo que quieras sumar":"");
     return '<li><span class="em">'+sobEm(x)+'</span><span>'+esc(x.nombre)+'</span><input class="input num cua-in" data-cid="'+esc(id)+'" type="text" inputmode="'+(mode==="saldos"?"decimal":"numeric")+'" value="'+CU.vals[id]+'" aria-label="Monto para '+esc(x.nombre)+'">'+(note?'<small>'+esc(note)+'</small>':'')+'</li>';}).join("");
   armed=null;cuaPaint();openPanel("cuaSheet");}
 $("cuaCard").addEventListener("click",e=>{const b=e.target.closest("[data-cua]");if(b)openCua(b.dataset.cua);});
@@ -1735,7 +1738,7 @@ function renderDeudas(){const act=dActivas(),done=S.settings.deudas.filter(d=>d.
      +'<div class="bar"><i class="save-bar" style="width:'+barW(tot?pag/tot:0)+'"></i></div><p class="help num">'+(act.length?"Ya llevas el "+Math.round(tot?pag/tot*100:0)+" % de todo. En el sobre Deudas hay "+money(en)+".":"¡Estás libre de deudas! 💪")+'</p>';
     let acum=0;
     h+=act.map((d,i)=>{const f=dFalta(d),p=d.total?Math.min(1,dPagado(d)/d.total):0;acum+=f;const sem=rit>0?Math.max(1,Math.ceil(acum/rit)):0;
-      return '<article class="sobre gp'+(i===0?" top":"")+'" data-id="'+esc(d.id)+'">'+(i===0?'<p class="help" style="margin:0 0 6px;font-weight:700">💪 La que estás atacando</p>':'')
+      return '<article class="sobre gp'+(i===0?" gp-top":"")+'" data-id="'+esc(d.id)+'">'+(i===0?'<p class="help" style="margin:0 0 6px;font-weight:700">💪 La que estás atacando</p>':'')
        +'<div class="sobre-h"><div><h3>'+esc(d.n)+'</h3><small>'+(d.nota?esc(d.nota)+" · ":"")+'Total '+money(d.total)+'</small></div><div class="amt num">'+money(f)+'<span>falta</span></div></div>'
        +'<div class="bar"><i class="save-bar" style="width:'+barW(p)+'"></i></div>'
        +'<p>'+(sem?"Con lo que apartas, la terminas en ~"+sem+(sem===1?" semana":" semanas")+".":"Llevas "+money(dPagado(d))+" pagado. ¡Paso a paso!")+'</p>'
