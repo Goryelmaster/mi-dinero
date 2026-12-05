@@ -1263,7 +1263,7 @@ function trasNote(id,keep,ws){const by={};S.settings.traspasos.forEach(x=>{if(x.
 $("sobPend").addEventListener("click",e=>{if(e.target.closest("#pendGo"))openRep(sinRepIngresos().map(m=>m.id));});
 
 /* ---------- Pasar dinero entre sobres (nunca el diezmo) ---------- */
-const sobTr=()=>S.settings.sobres.filter(x=>x.id!=="diezmo");
+const sobTr=()=>S.settings.sobres.filter(x=>x.id!=="diezmo").concat(gpAbiertos().map(p=>sobAny(gpId(p))));
 const sobDest=()=>S.settings.sobres.concat(gpAbiertos().map(p=>sobAny(gpId(p))));
 const disp=id=>r2(Math.max(0,sobSaldo(id)));
 const money2=n=>Math.abs(n-Math.round(n))>0.004?new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",minimumFractionDigits:2,maximumFractionDigits:2}).format(n):money(n);
@@ -1292,7 +1292,9 @@ $("trasLater").onclick=()=>closePanel("trasSheet");
 $("trasGo").onclick=()=>{const de=$("trasDe").value,a=$("trasA").value,m=r2(+$("trasMonto").value||0),xd=sobAny(de),xa=sobAny(a);
   if(!(xd&&xa&&de!==a&&de!=="diezmo"&&m>0&&m<=disp(de)+0.001))return paintTras();
   const resto=r2(disp(de)-m);
-  if(resto<1&&!confirmTwice($("trasGo"),"Vas a dejar "+xd.nombre+" en "+money2(Math.max(0,resto))+". Toca otra vez para confirmar"))return;
+  const pd=isPend(de)?gpById(de):null,rp=pd?r2(gpSaldo(de)-m):0;
+  if(pd){if(rp<pd.monto-0.004&&!confirmTwice($("trasGo"),"⏳ "+pd.n+" se queda con "+money2(rp)+" de "+money(pd.monto)+" y vence el "+fmtDay(pd.fecha)+". Toca otra vez para confirmar"))return;}
+  else if(resto<1&&!confirmTwice($("trasGo"),"Vas a dejar "+xd.nombre+" en "+money2(Math.max(0,resto))+". Toca otra vez para confirmar"))return;
   const rec={id:uid(),de,a,monto:m,d:today(),sem:weekStart(),at:Date.now()};S.settings.traspasos.push(rec);persist();closePanel("trasSheet");renderAll();
   toast("Pasaste "+money2(m)+" de "+xd.nombre+" a "+xa.nombre,()=>{S.settings.traspasos=S.settings.traspasos.filter(x=>x.id!==rec.id);persist();renderAll();toast("Listo, se quitó");});};
 $("trasList").addEventListener("click",e=>{const b=e.target.closest("[data-tdel]");if(!b)return;const rec=S.settings.traspasos.find(x=>x.id===b.dataset.tdel);if(!rec)return;
@@ -1635,7 +1637,7 @@ function renderGP(){const A=gpAbiertos(),H=S.settings.pendientes.filter(p=>p.pag
     return '<article class="sobre gp'+(late?" over":"")+'" data-id="'+esc(p.id)+'"><div class="sobre-h"><div><h3>⏳ '+esc(p.n)+'</h3><small>Vence el '+esc(fmtDay(p.fecha))+' · '+gpDias(p)+(p.repite?" · cada mes":"")+'</small></div>'
       +'<div class="amt num">'+money(sal)+'<span>de '+money(p.monto)+'</span></div></div>'
       +'<div class="bar"><i class="'+(late?"over":"save-bar")+'" style="width:'+barW(pct)+'"></i></div><p class="ap num">'+msg+(late&&p.fecha<today()?". Ya pasó la fecha, págalo en cuanto puedas":late?". Vas un poquito atrás, tú puedes":"")+'</p>'
-      +'<div class="gp-acts"><button class="ok" data-gp="pay">Pagado</button><button class="link" data-gp="edit">Editar</button></div></article>';}).join("")
+      +'<div class="gp-acts"><button class="ok" data-gp="pay">Pagado</button>'+(sal>0.004?'<button class="link" data-gp="pasar">Pasar</button>':'')+'<button class="link" data-gp="edit">Editar</button></div></article>';}).join("")
     :'<p class="help">Aquí van los gastos que se acercan (gym, suscripciones, útiles…). Agrega uno y cada vez que cobres se aparta lo de la semana.</p>';
   $("gpHist").hidden=!H.length;$("gpHistN").textContent=H.length;
   $("gpHistList").innerHTML=H.map(p=>'<div class="totline" style="border:0;padding-top:6px"><span>✓ '+esc(p.n)+'<small class="help"> · '+esc(p.pagadoEl?fmtDay(p.pagadoEl):"")+'</small></span><b class="num">'+money((S.movs.find(m=>m.id===p.movId)||{a:p.monto}).a)+'</b></div>').join("");}
@@ -1649,7 +1651,7 @@ function openPend(id){const p=id?S.settings.pendientes.find(x=>x.id===id):null;P
   $("pdMsg").style.color="";openPanel("pendSheet");}
 $("gpAdd").onclick=()=>openPend(null);
 $("gpList").addEventListener("click",e=>{const b=e.target.closest("[data-gp]");if(!b)return;const id=b.closest(".gp").dataset.id;
-  if(b.dataset.gp==="edit")openPend(id);else openPay(id);});
+  if(b.dataset.gp==="edit")openPend(id);else if(b.dataset.gp==="pasar")openTras("pend:"+id);else openPay(id);});
 $("pdAh").addEventListener("input",()=>{$("pdSrcWrap").hidden=!(+$("pdAh").value>0);});
 $("pdLater").onclick=()=>{closePanel("pendSheet");PD=null;};
 $("pdGo").onclick=()=>{if(!PD)return;const n=$("pdNom").value.trim(),monto=r2(+$("pdMonto").value||0),f=$("pdFecha").value,msg=t=>{$("pdMsg").textContent=t;$("pdMsg").style.color="var(--coral)";};
